@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GPA Calculator</title>
+</head>
+
+<body>
+
+<h2>GPA Calculator</h2>
+
+<table border="1" id="table">
+<tr>
+<th>Subject</th>
+<th>Credits</th>
+<th>Marks</th>
+<th>Grade Point</th>
+</tr>
+</table>
+
+<br>
+
+Subject: <input type="text" id="subject"><br><br>
+Credits: <input type="number" id="credits"><br><br>
+Marks: <input type="number" id="marks"><br><br>
+
+<button onclick="add()">Add</button>
+<button onclick="calculate()">Calculate GPA</button>
+
+<h3 id="gpa"></h3>
+<h3 id="total"></h3>
+
+<script>
+
+function gradePoint(m){
+if(m>=90) return 10;
+else if(m>=80) return 9;
+else if(m>=70) return 8;
+else if(m>=60) return 7;
+else if(m>=50) return 6;
+else return 0;
+}
+
+function add(){
+
+var s=document.getElementById("subject").value;
+var c=parseInt(document.getElementById("credits").value);
+var m=parseInt(document.getElementById("marks").value);
+
+var gp=gradePoint(m);
+
+var table=document.getElementById("table");
+
+var row=table.insertRow();
+
+row.insertCell(0).innerHTML=s;
+row.insertCell(1).innerHTML=c;
+row.insertCell(2).innerHTML=m;
+row.insertCell(3).innerHTML=gp;
+
+}
+
+function calculate(){
+
+var table=document.getElementById("table");
+
+var tc=0;
+var tp=0;
+
+for(var i=1;i<table.rows.length;i++){
+
+var c=parseInt(table.rows[i].cells[1].innerHTML);
+var gp=parseInt(table.rows[i].cells[3].innerHTML);
+
+tc=tc+c;
+tp=tp+(c*gp);
+
+}
+
+var gpa=tp/tc;
+
+document.getElementById("gpa").innerHTML="GPA = "+gpa.toFixed(2);
+document.getElementById("total").innerHTML="Total Credits = "+tc;
+
+}
+
+</script>
+
+</body>
+</html>
